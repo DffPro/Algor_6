@@ -9,12 +9,10 @@ public class Main2 {
     static void countingSort(int[] a) {
         int[] count = new int[K];
 
-        // 1) считаем, сколько раз встретился каждый код
         for (int x : a) {
             count[x]++;
         }
 
-        // 2) перезаписываем массив: сначала все 0, потом все 1 и т.д.
         int pos = 0;
         for (int code = 0; code < K; code++) {
             for (int j = 0; j < count[code]; j++) {
@@ -23,7 +21,6 @@ public class Main2 {
         }
     }
 
-    // Проверка: массив упорядочен по возрастанию
     static boolean isSorted(int[] a) {
         for (int i = 1; i < a.length; i++) {
             if (a[i - 1] > a[i]) return false;
@@ -43,7 +40,6 @@ public class Main2 {
         test(new int[]{3, 0, 2, 3, 1}, new int[]{0, 1, 2, 3, 3});
         test(new int[]{1, 1, 0, 2},    new int[]{0, 1, 1, 2});
 
-        // Граничные случаи
         test(new int[]{},              new int[]{});
         test(new int[]{2},             new int[]{2});
         test(new int[]{3, 3, 3},       new int[]{3, 3, 3});
